@@ -5,24 +5,24 @@
     <title>Kubalist</title>
     <meta
       name="viewport"
-      content="initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no"
+      content="initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content"
     />
     <link rel="stylesheet" href="/assets/mvp.css" />
     <style>
-      #card-container {
-        margin: auto;
-      }
-      #card-container > svg {
-        margin: auto;
-        max-height: 70vh;
-      }
-      #back {
-        transition-property: opacity;
-        transition-duration: 2s;
-      }
-      #back.hidden {
-        opacity: 0;
-      }
+    #card-container {
+      margin: auto;
+    }
+    #card-container > svg {
+      margin: auto;
+      max-height: 70vh;
+    }
+    #back {
+      transition-property: opacity;
+      transition-duration: 2s;
+    }
+    #back.hidden {
+      opacity: 0;
+    }
     </style>
   </head>
   <body>
@@ -104,32 +104,32 @@
     </footer>
   </body>
   <script>
-    const msg = document.querySelector("#msg");
-    const back = document.querySelector("#back");
-    const text = document.querySelector("#text");
+  const msg = document.querySelector("#msg");
+  const back = document.querySelector("#back");
+  const text = document.querySelector("#text");
 
-    async function join() {
-      const res = await fetch(
-        `${location.origin}/api/join?room=${location.hash.slice(1)}`,
-      );
-      switch (res.status) {
-        case 404:
-          msg.innerText = "URLをご確認ください";
-          break;
-        case 400:
-          msg.innerText = "もうカードがありません";
-          break;
-        default:
-          const json = await res.json();
-          msg.innerHTML =
-            `あなたのプレイヤー番号は<b>[${json.number}]</b>です。<br />カードをタップしてください`;
-          text.textContent = json.card;
-          text.style.fontSize = 60 / (json.card.length * 2 - 1);
-          back.addEventListener("click", (e) => {
-            back.classList.add("hidden");
-          });
-      }
+  async function join() {
+    const res = await fetch(
+      `${location.origin}/api/join?room=${location.hash.slice(1)}`,
+    );
+    switch (res.status) {
+      case 404:
+        msg.innerText = "URLをご確認ください";
+        break;
+      case 400:
+        msg.innerText = "もうカードがありません";
+        break;
+      default:
+        const json = await res.json();
+        msg.innerHTML =
+          `あなたのプレイヤー番号は<b>[${json.number}]</b>です。<br />カードをタップしてください`;
+        text.textContent = json.card;
+        text.style.fontSize = 60 / (json.card.length * 2 - 1);
+        back.addEventListener("click", (e) => {
+          back.classList.add("hidden");
+        });
     }
-    join();
+  }
+  join();
   </script>
 </html>
